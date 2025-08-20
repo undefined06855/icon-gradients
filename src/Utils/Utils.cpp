@@ -107,6 +107,15 @@ matjson::Value Utils::getSaveObject(GradientConfig config) {
     return ret;
 }
 
+matjson::Value Utils::getFullSaveObject(Gradient gradient) {
+    matjson::Value ret = matjson::Value{};
+    
+    ret["main"] = Utils::getSaveObject(gradient.main);
+    ret["secondary"] = Utils::getSaveObject(gradient.secondary);
+
+    return ret;
+}
+
 void Utils::removeSavedGradient(GradientConfig config) {
     matjson::Value newArray = matjson::Value::array();
 
@@ -150,6 +159,15 @@ GradientConfig Utils::configFromObject(const matjson::Value& object) {
         });
 
     return config;
+}
+
+Gradient Utils::configFromFullObject(const matjson::Value& object) {
+    Gradient gradient;
+
+    gradient.main = Utils::configFromObject(object["main"]);
+    gradient.secondary = Utils::configFromObject(object["secondary"]);
+
+    return gradient;
 }
 
 GradientConfig Utils::getSavedConfig(IconType type, bool secondary) {

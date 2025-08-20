@@ -19,9 +19,11 @@ public:
     static std::vector<GradientConfig> getSavedGradients();
 
     static GradientConfig configFromObject(const matjson::Value&);
+    static Gradient configFromFullObject(const matjson::Value&);
     static GradientConfig getSavedConfig(IconType, bool);
     static GradientConfig getDefaultConfig(bool);
     static matjson::Value getSaveObject(GradientConfig);
+    static matjson::Value getFullSaveObject(Gradient gradient);
 
     static Gradient getGradient(IconType, bool);
 

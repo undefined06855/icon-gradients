@@ -30,6 +30,10 @@
 		"hiimjustin000.more_icons": {
 			"version": ">=1.13.3",
 			"importance": "suggested"
+		},
+		"undefined0.extra_icon_data_api": {
+			"version": "1.0.0",
+			"importance": "suggested"
 		}
 	},
 	"resources": {
